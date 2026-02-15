@@ -10,6 +10,11 @@ Note: The paper is under internal review before journal submission and will be u
 
 **Contribution**: Sherine Brahma, Christoph Kolbitsch, and Tobias Schaeffter.
 
+# Installation
+
+### 1. Use YAML File
+This repository is under construction. Use the YAML file named "packages.yaml" to manually install the required packages in your environment.
+
 # Citation
 
 <a id="bibtex-citation"></a>
