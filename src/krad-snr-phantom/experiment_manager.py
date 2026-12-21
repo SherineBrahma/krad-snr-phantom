@@ -135,7 +135,7 @@ def compute_pseudo_snr(kdata: KData,
     csm_full = CsmData.from_kdata_walsh(kdata_full)
 
     # General specifications
-    nsamp = 5
+    nsamp = 100
     nt, _, _, nx, ny = csm.shape
     _, nc, _, _, nr = kdata.shape
 
