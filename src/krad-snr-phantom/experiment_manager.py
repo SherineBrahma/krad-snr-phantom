@@ -139,9 +139,11 @@ def compute_pseudo_snr(kdata: KData,
     nt, _, _, nx, ny = csm.shape
     _, nc, _, _, nr = kdata.shape
 
-    # Calculating noise covariance matrix
-    # Since this noise is added in the image domain, 
-    # We have to compensate it by the oversampling factor
+    # The noise prescan is acquired by the scanner in raw k-space. The older NUFFT
+    # used here does not account for oversampling, so using the raw prescan
+    # covariance directly would bias the simulated image noise by the sampling
+    # factor. We scale the covariance by osamp**2 so the added
+    # k-space noise yields the correct image-domain variance.
     noise_vec = rearrange(knoise.data, '1 nc 1 1 ni -> ni nc 1')
     noise_covar = (noise_vec @ noise_vec.transpose(1,2).conj()).mean(0)/2
     noise_covar = (osamp**2) * noise_covar
